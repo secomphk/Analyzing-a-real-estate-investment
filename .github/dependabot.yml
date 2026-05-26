@@ -19,6 +19,11 @@ updates:
     groups:
       frontend-minor:
         update-types: ["minor", "patch"]
+    ignore:
+      # eslint-plugin-react-refresh v0.5+ requires ESLint v9 peer dep.
+      # Project is on ESLint v8 stack — block until ESLint is upgraded to v9.
+      - dependency-name: "eslint-plugin-react-refresh"
+        versions: [">=0.5.0"]
 
   - package-ecosystem: github-actions
     directory: /
